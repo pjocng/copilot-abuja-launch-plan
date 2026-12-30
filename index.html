@@ -194,7 +194,7 @@ td,th{padding-right:14px;font-size:15px}
 <div class="txt"><div class="in">
 <h1>CoPilot Abuja launch plan</h1>
 <p>Open a six-person Abuja office, prove the app, and launch to the public in week 13.</p>
-<dl><div><dt>Six months, excluding vehicles</dt><dd class="num">₦127.8m</dd></div><div><dt>One-off setup</dt><dd class="num">₦78.4m</dd></div><div><dt>Each month</dt><dd class="num">₦6.3m</dd></div></dl>
+<dl><div><dt>Six months, excluding vehicles</dt><dd class="num">₦130.5m</dd></div><div><dt>One-off setup</dt><dd class="num">₦78.4m</dd></div><div><dt>Each month</dt><dd class="num">₦6.7m</dd></div></dl>
 <small><b style="display:block;font-size:16px;color:#fff">Prepared by Pjoc Nigeria Limited</b>Last updated: 30 December 2026</small>
 </div></div>
 </section>
@@ -226,7 +226,7 @@ td,th{padding-right:14px;font-size:15px}
 <h2>What it costs to launch and operate</h2>
 <p class="lead">Six months runs from the first hire, so it covers roughly three months after public launch.</p>
 <div class="run">
-<div><div class="big num" id="total" aria-live="polite">₦127.8m</div><p class="state" id="state"></p>
+<div><div class="big num" id="total" aria-live="polite">₦130.5m</div><p class="state" id="state"></p>
 <label class="sl" for="months">Months of operations: <span id="mv">6</span></label>
 <input type="range" id="months" min="3" max="12" value="6" step="1">
 <button class="btn" id="plan" type="button">Back to the plan</button></div>
@@ -249,7 +249,7 @@ td,th{padding-right:14px;font-size:15px}
 <div class="gantt" id="gantt"></div>
 <div class="gl">Go or no-go: app passes</div>
 <div class="det" id="det" aria-live="polite"></div>
-<p class="lead">If the app fails the week 9 check, the pilot and launch move; office and staff costs continue at about ₦6.3 million a month.</p>
+<p class="lead">If the app fails the week 9 check, the pilot and launch move; office and staff costs continue at about ₦6.7 million a month.</p>
 </div></section>
 
 <section class="band" id="assume"><div class="in">
@@ -302,17 +302,17 @@ const team=[['Abuja operations lead',500000,'Overall delivery, regulators, partn
 $('teamRows').innerHTML=team.map(r=>`<div><h3>${r[0]}</h3><p>${r[2]}</p><div class="pay"><div class="bar" style="width:${r[1]/5e5*55}%"></div><span class="num">${N(r[1])}</span></div></div>`).join('')+`<div class="tot"><span>Total monthly pay</span><span></span><span class="num">${N(sum(team))}</span></div>`;
 
 const C={setup:[['Office rent, one year, furnished',30000000,'CoPilot budget figure; confirm with a quote'],['Backup power, cooling, network, printer, phones, CCTV, installation',10000000,'CoPilot budget figure; confirm with a quote'],['Launch marketing',10000000,'Estimate'],['Agency and legal fees on the lease, 25%',7500000,'Rate from a current Central Area listing'],['FCT operator licence',5000000,'Allowance; no published fee found'],['Laptops and desks for six',4980000,'CoPilot equipment list rates'],['Driver vetting and training',3000000,'Estimate'],['Independent app and security review',2500000,'Estimate'],['Company and legal work',2000000,'Estimate'],['Staff recruitment and training',1500000,'Estimate'],['Branding',1500000,'Estimate'],['Data protection registration',250000,'Top-tier fee'],['Apple and Google developer accounts',174000,'About $124 at ₦1,400']],
-month:[['Salaries, six staff',1850000,''],['Marketing',1500000,''],['Hosting, maps, SMS and app support',1000000,''],['Driver incentives',750000,''],['Power, fuel, internet, cleaning',600000,''],['Field transport',400000,''],['Miscellaneous',200000,'']]};
+month:[['Salaries, six staff',1850000,''],['Marketing',1500000,''],['Hosting, maps, SMS and app support',1000000,''],['Power, fuel, internet, cleaning',1000000,''],['Driver incentives',750000,''],['Field transport',400000,''],['Miscellaneous',200000,'']]};
 const costs=k=>{const a=C[k],m=a[0][1];$('costs').innerHTML=a.map(r=>`<div><span>${r[0]}${r[2]?`<small>${r[2]}</small>`:''}</span><div class="bw"><div class="bar" style="width:${Math.max(r[1]/m*100,.8)}%"></div></div><span class="num">${N(r[1])}</span></div>`).join('')+`<div class="tot"><span>Total${k==='month'?' each month':''}</span><span class="bw"></span><span class="num">${N(sum(a))}</span></div>`;
 document.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===k))};
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>costs(b.dataset.c));costs('setup');
 
 const run=()=>{const m=+$('months').value,s=sum(C.setup),o=sum(C.month)*m,c=Math.round((s+o)*.1),t=s+o+c;
 $('total').textContent=M(t);$('mv').textContent=m;
-$('state').textContent=m===6?'This is the plan, excluding vehicles.':`What-if for ${m} months. The plan is 6 months at ₦127.8m.`;
+$('state').textContent=m===6?'This is the plan, excluding vehicles.':`What-if for ${m} months. The plan is 6 months at ₦130.5m.`;
 $('plan').style.visibility=m===6?'hidden':'visible';
 [s,o,c].forEach((v,i)=>$('stack').children[i].style.width=v/t*100+'%');
-$('key').innerHTML=[['One-off setup',s,'var(--navy)'],[`${m} months of operations at ₦6.3m`,o,'var(--lime)'],['Contingency, 10%',c,'#7C95B8']].map(r=>`<div><i style="background:${r[2]}"></i><span>${r[0]}</span><b class="num">${N(r[1])}</b></div>`).join('')};
+$('key').innerHTML=[['One-off setup',s,'var(--navy)'],[`${m} months of operations at ₦6.7m`,o,'var(--lime)'],['Contingency, 10%',c,'#7C95B8']].map(r=>`<div><i style="background:${r[2]}"></i><span>${r[0]}</span><b class="num">${N(r[1])}</b></div>`).join('')};
 $('months').oninput=run;$('plan').onclick=()=>{$('months').value=6;run()};run();
 
 const mark=y=>`<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="${y?'M2 9l5 5L16 4':'M3 9h12'}" fill="none" stroke="${y?'#4F7A00':'#51617A'}" stroke-width="3"/></svg>`;
